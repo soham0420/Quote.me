@@ -3,14 +3,20 @@ const express = require('express')
 const cors = require('cors')
 
 const app = express()
-const PORT = 5000
+const PORT = process.env.PORT || 5000
 
 // Import database
 require('./database/db')
 
+// Allow local and deployed frontend
+const allowedOrigins = [
+  'http://localhost:5173',
+  process.env.FRONTEND_URL
+].filter(Boolean)
+
 // Middleware
 app.use(cors({
-  origin: 'http://localhost:5173'
+  origin: allowedOrigins
 }))
 
 app.use(express.json({ limit: '100kb' }))
@@ -26,5 +32,5 @@ app.use('/api/quotations', quotationRoutes)
 
 // Start server
 app.listen(PORT, () => {
-  console.log(`Quote.me API running at http://localhost:${PORT}`)
+  console.log(`Quote.me API running on port ${PORT}`)
 })

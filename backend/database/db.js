@@ -2,9 +2,12 @@
 const Database = require('better-sqlite3')
 const path = require('path')
 
-const db = new Database(
+// Use Render's persistent disk in production.
+// Use the local database file during development.
+const dbPath = process.env.DATABASE_PATH ||
   path.join(__dirname, 'quoteflow.db')
-)
+
+const db = new Database(dbPath)
 
 // Enable foreign key constraints
 db.pragma('foreign_keys = ON')
