@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import axios from 'axios'
+const API_URL = import.meta.env.VITE_API_URL
 import {
   FileText,
   CheckCircle,
@@ -27,9 +28,7 @@ function Dashboard() {
   const fetchQuotations = async () => {
     try {
       setError('')
-      const response = await axios.get(
-        'http://localhost:5000/api/quotations'
-      )
+      const response = await axios.get(`${API_URL}/api/quotations`)
       setQuotations(response.data)
     } catch (err) {
       setError('Unable to load dashboard data. Please check the backend.')

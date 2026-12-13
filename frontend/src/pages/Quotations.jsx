@@ -8,6 +8,7 @@ import {
   Eye,
   RefreshCw
 } from 'lucide-react'
+const API_URL = import.meta.env.VITE_API_URL
 
 function Quotations() {
   const [quotations, setQuotations] = useState([])
@@ -22,7 +23,7 @@ function Quotations() {
       setError('')
 
       const response = await axios.get(
-        'http://localhost:5000/api/quotations'
+        `${API_URL}/api/quotations`
       )
 
       setQuotations(response.data)

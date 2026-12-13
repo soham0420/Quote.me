@@ -2,6 +2,7 @@ import axios from 'axios'
 import { useState } from 'react'
 import { ArrowLeft, Plus, Save, Printer } from 'lucide-react'
 import QuotationItem from '../components/QuotationItem'
+const API_URL = import.meta.env.VITE_API_URL
 
 function CreateQuotation() {
   const [customer, setCustomer] = useState({
@@ -104,7 +105,7 @@ const handleSave = async (e) => {
 
   try {
     const response = await axios.post(
-      'http://localhost:5000/api/quotations',
+      `${API_URL}/api/quotations`,
       {
         customer,
         taxRate: rate,

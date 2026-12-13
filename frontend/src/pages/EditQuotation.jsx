@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, Plus, Save } from 'lucide-react'
 import QuotationItem from '../components/QuotationItem'
+const API_URL = import.meta.env.VITE_API_URL
 
 function EditQuotation() {
   const { id } = useParams()
@@ -30,7 +31,7 @@ function EditQuotation() {
     const fetchQuotation = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:5000/api/quotations/${id}`
+          `${API_URL}/api/quotations/${id}`
         )
 
         const quotation = response.data
@@ -158,7 +159,7 @@ function EditQuotation() {
 
     try {
       await axios.put(
-        `http://localhost:5000/api/quotations/${id}`,
+        `${API_URL}/api/quotations/${id}`,
         {
           customer,
           taxRate: rate,
