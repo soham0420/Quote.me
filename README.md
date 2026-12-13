@@ -33,7 +33,7 @@ npm install
 npm run dev
 ```
 
-Runs at `http://localhost:5000`.
+Runs at `https://quote-me-w13g.onrender.com/`.
 
 ### Frontend
 

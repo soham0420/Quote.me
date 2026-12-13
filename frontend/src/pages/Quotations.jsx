@@ -1,16 +1,21 @@
 
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import {
   Search,
   Plus,
   FileText,
   Eye,
-  RefreshCw
+  RefreshCw,
+  ArrowLeft
 } from 'lucide-react'
+
 const API_URL = import.meta.env.VITE_API_URL
 
 function Quotations() {
+  const navigate = useNavigate()
+
   const [quotations, setQuotations] = useState([])
   const [search, setSearch] = useState('')
   const [status, setStatus] = useState('All')
@@ -59,8 +64,18 @@ function Quotations() {
 
   return (
     <div className="min-h-screen bg-slate-50 p-6 md:p-10">
-
       <div className="max-w-7xl mx-auto">
+
+        {/* Back to Dashboard */}
+        <div className="mb-6">
+          <button
+            onClick={() => navigate('/dashboard')}
+            className="flex items-center gap-2 text-slate-600 hover:text-blue-600 transition"
+          >
+            <ArrowLeft size={18} />
+            Back to Dashboard
+          </button>
+        </div>
 
         {/* Header */}
         <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
@@ -74,7 +89,7 @@ function Quotations() {
           </div>
 
           <button
-            onClick={() => window.location.href = '/create-quotation'}
+            onClick={() => navigate('/create-quotation')}
             className="bg-blue-600 text-white px-5 py-3 rounded-xl flex items-center gap-2 hover:bg-blue-700"
           >
             <Plus size={18} />
@@ -84,7 +99,6 @@ function Quotations() {
 
         {/* Statistics */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-8">
-
           <Stat
             title="Total Quotations"
             value={quotations.length}
@@ -99,14 +113,12 @@ function Quotations() {
             title="Drafts"
             value={quotations.filter(q => q.status === 'Draft').length}
           />
-
         </div>
 
         {/* Main Table */}
         <section className="bg-white rounded-2xl border border-slate-200">
 
           <div className="p-6 flex flex-wrap justify-between gap-4">
-
             <div>
               <h2 className="font-semibold text-lg">
                 Quotation Records
@@ -123,12 +135,10 @@ function Quotations() {
             >
               <RefreshCw size={18} />
             </button>
-
           </div>
 
           {/* Search and Filter */}
           <div className="px-6 pb-5 flex flex-col sm:flex-row gap-3">
-
             <div className="relative flex-1">
               <Search
                 size={18}
@@ -155,14 +165,11 @@ function Quotations() {
               <option value="Accepted">Accepted</option>
               <option value="Rejected">Rejected</option>
             </select>
-
           </div>
 
           {/* Table */}
           <div className="overflow-x-auto">
-
             <table className="w-full text-sm text-left">
-
               <thead className="bg-slate-50 text-slate-500">
                 <tr>
                   <th className="p-4">QUOTATION ID</th>
@@ -175,7 +182,6 @@ function Quotations() {
               </thead>
 
               <tbody>
-
                 {loading ? (
                   <tr>
                     <td colSpan="6" className="p-10 text-center text-slate-500">
@@ -197,8 +203,10 @@ function Quotations() {
                   </tr>
                 ) : (
                   filteredQuotations.map((quote) => (
-                    <tr key={quote.id} className="border-t border-slate-100 hover:bg-slate-50">
-
+                    <tr
+                      key={quote.id}
+                      className="border-t border-slate-100 hover:bg-slate-50"
+                    >
                       <td className="p-4 font-semibold text-blue-600">
                         {quote.quotation_number}
                       </td>
@@ -234,24 +242,20 @@ function Quotations() {
 
                       <td className="p-4">
                         <button
-                          onClick={() => window.location.href = `/quotations/${quote.id}`}
+                          onClick={() => navigate(`/quotations/${quote.id}`)}
                           className="text-blue-600 hover:bg-blue-50 p-2 rounded-lg"
                           title="View quotation"
                         >
                           <Eye size={18} />
                         </button>
                       </td>
-
                     </tr>
                   ))
                 )}
-
               </tbody>
             </table>
-
           </div>
         </section>
-
       </div>
     </div>
   )
